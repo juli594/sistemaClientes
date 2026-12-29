@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gestion de clientes</title>
+</head>
+<body>
+
+    <form id="formulario-cliente">
+
+        <input type="text" id="nombre"
+        placeholder="Nombre">
+
+        <input type="email" id="correo"
+        placeholder="correo"
+        >
+
+        <input type="number" id="edad"
+        placeholder="Edad">
+
+        <button type="submit">registrar</button>
+
+    </form>
+    
+    <h2>Buscar cliente por ID</h2>
+
+       <input type="number" id="id"
+    placeholder="id">
+
+    <button type="button" id="buscar-cliente">Buscar ID</button>
+
+    <div id="resultado-busqueda"></div>
+
+
+
+
+    <h2>Clientes registrados</h2>
+    
+    
+
+
+    <p id="mensaje"></p>
+
+    <div id="lista-clientes"> </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
