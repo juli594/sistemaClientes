@@ -20,8 +20,6 @@ db.exec(`CREATE TABLE  IF NOT EXISTS clientes (
 
 app.post("/clientes", (req,res) => {
 
-    console.log("ENTRANDO A POST");
-
     const cliente = req.body;
 
     if(typeof cliente !== "object" || cliente === null || Array.isArray(cliente) ){
@@ -151,8 +149,6 @@ try{
 
 app.put("/clientes/:id", (req, res) => {
 
-    console.log("ENTRANDO A PUT"); 
-
     const id = Number(req.params.id);
 
     const cliente = req.body;
@@ -233,6 +229,53 @@ app.put("/clientes/:id", (req, res) => {
         mensaje: "ocurrio un error en el servidor"
     });
 }
-    
+
+});
+
+app.delete("/clientes/:id", (req, res) => {
+
+    const id = Number(req.params.id);
+
+    if(!Number.isInteger(id) || id <= 0){
+        return res.status(400).json({
+            exito: false,
+            mensaje: "los datos son invalidos"
+        });
+    }
+   try{ const cliente = db.prepare(
+        `
+    SELECT * FROM clientes WHERE id = ?
+`
+    ).get(id);
+
+    if(!cliente){
+        return res.status(404).json({
+            exito: false,
+            mensaje: "el cliente no existe"
+        });
+    }
+
+        const resultado = db.prepare("DELETE FROM clientes WHERE id = ?").run(id);
+
+
+        if(resultado.changes === 1){
+            return res.status(200).json({
+                exito: true,
+                mensaje: "se elimino correctamente"
+            });
+        }else{
+            return res.status(400).json({
+                exito: false,
+                mensaje: "no se logro eliminar"
+            });
+        }
+    }catch{
+        return res.status(500).json({
+            exito: false,
+            mensaje: "hubo un error en el servidor"
+        });
+    }
+
+
 
 });

@@ -135,6 +135,10 @@ formulario.addEventListener("submit", (evento) => {
         const boton = document.createElement("button");
         boton.textContent = "ver detalles";
 
+        const botonr = document.createElement("button");
+        botonr.textContent = "eliminar";
+
+
         boton.addEventListener("click", () => {
 
           clienteSeleccionado = cliente.id;
@@ -145,7 +149,25 @@ formulario.addEventListener("submit", (evento) => {
 
           document.getElementById("edad").value = cliente.edad;
 
-          });    
+          });
+
+          botonr.addEventListener("click", async () => {
+
+            const respuesta = await fetch(`http://localhost:3000/clientes/${cliente.id}`,
+             { method: "DELETE" }
+            );
+
+            const resultado = await respuesta.json();
+
+            if(resultado.exito){
+              console.log(resultado.mensaje);
+            } else{
+              console.log(resultado.mensaje);
+
+            }
+
+          });
+        
         
         nombre.textContent = cliente.nombre;
 
@@ -160,6 +182,8 @@ formulario.addEventListener("submit", (evento) => {
         tarjeta.appendChild(edad);
 
         tarjeta.appendChild(boton);
+
+        tarjeta.appendChild(botonr);
 
         listaClientes.appendChild(tarjeta);
 
